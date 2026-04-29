@@ -332,6 +332,232 @@ class ChemicalWarehouseInspectionSystem:
                 'success': False,
                 'error': str(e)
             }
+    
+    def create_indicator(self, name: str, description: str, category: str) -> dict:
+        try:
+            indicator = self.indicator_manager.create_indicator(name, description, category)
+            return {
+                'success': True,
+                'data': {
+                    'id': indicator.id,
+                    'name': indicator.name,
+                    'description': indicator.description,
+                    'category': indicator.category,
+                    'is_active': indicator.is_active
+                }
+            }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def get_indicator(self, indicator_id: int) -> dict:
+        try:
+            indicator = self.indicator_manager.get_indicator(indicator_id)
+            if indicator:
+                return {
+                    'success': True,
+                    'data': indicator
+                }
+            else:
+                return {
+                    'success': False,
+                    'error': '检查指标不存在'
+                }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def get_all_indicators(self, category: str = None, active_only: bool = True, 
+                           include_usage: bool = False) -> dict:
+        try:
+            indicators = self.indicator_manager.get_all_indicators(
+                category=category, 
+                active_only=active_only,
+                include_usage=include_usage
+            )
+            return {
+                'success': True,
+                'data': indicators
+            }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def get_indicators_by_category(self, include_usage: bool = False) -> dict:
+        try:
+            indicators = self.indicator_manager.get_indicators_by_category(include_usage=include_usage)
+            return {
+                'success': True,
+                'data': indicators
+            }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def search_indicators(self, keyword: str, category: str = None, 
+                          active_only: bool = True) -> dict:
+        try:
+            indicators = self.indicator_manager.search_indicators(
+                keyword=keyword,
+                category=category,
+                active_only=active_only
+            )
+            return {
+                'success': True,
+                'data': indicators
+            }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def update_indicator(self, indicator_id: int, **kwargs) -> dict:
+        try:
+            indicator = self.indicator_manager.update_indicator(indicator_id, **kwargs)
+            if indicator:
+                return {
+                    'success': True,
+                    'data': {
+                        'id': indicator.id,
+                        'name': indicator.name,
+                        'description': indicator.description,
+                        'category': indicator.category,
+                        'is_active': indicator.is_active,
+                        'updated_at': indicator.updated_at.isoformat()
+                    }
+                }
+            else:
+                return {
+                    'success': False,
+                    'error': '检查指标不存在'
+                }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def deactivate_indicator(self, indicator_id: int) -> dict:
+        try:
+            result = self.indicator_manager.deactivate_indicator(indicator_id)
+            if result:
+                return {
+                    'success': True,
+                    'data': result
+                }
+            else:
+                return {
+                    'success': False,
+                    'error': '检查指标不存在'
+                }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def activate_indicator(self, indicator_id: int) -> dict:
+        try:
+            result = self.indicator_manager.activate_indicator(indicator_id)
+            if result:
+                return {
+                    'success': True,
+                    'data': result
+                }
+            else:
+                return {
+                    'success': False,
+                    'error': '检查指标不存在'
+                }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def batch_deactivate(self, indicator_ids: list) -> dict:
+        try:
+            result = self.indicator_manager.batch_deactivate(indicator_ids)
+            return {
+                'success': True,
+                'data': result
+            }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def batch_activate(self, indicator_ids: list) -> dict:
+        try:
+            result = self.indicator_manager.batch_activate(indicator_ids)
+            return {
+                'success': True,
+                'data': result
+            }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def delete_indicator(self, indicator_id: int) -> dict:
+        try:
+            result = self.indicator_manager.delete_indicator(indicator_id)
+            return result
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def get_indicator_statistics(self) -> dict:
+        try:
+            stats = self.indicator_manager.get_indicator_statistics()
+            return {
+                'success': True,
+                'data': stats
+            }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def get_indicator_usage_details(self, indicator_id: int, limit: int = 20) -> dict:
+        try:
+            details = self.indicator_manager.get_indicator_usage_details(indicator_id, limit)
+            return {
+                'success': True,
+                'data': details
+            }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def get_indicator_categories(self) -> dict:
+        try:
+            from inspection_indicator_manager import InspectionIndicatorManager
+            return {
+                'success': True,
+                'data': InspectionIndicatorManager.CATEGORIES
+            }
+        except Exception as e:
+            return {
+                'success': False,
+                'error': str(e)
+            }
 
 
 def main():
