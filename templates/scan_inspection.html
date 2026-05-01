@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}扫码巡检 - 危化品仓库巡查系统{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h1 class="mb-4">📷 扫码巡检</h1>
+
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">🔍 扫描二维码</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">二维码内容 *</label>
+                        <input type="text" class="form-control" name="qr_code" placeholder="请输入或粘贴二维码内容" required>
+                        <small class="text-muted">或直接在URL中添加 ?qr=二维码内容</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">巡查人 *</label>
+                        <input type="text" class="form-control" name="inspector" placeholder="请输入巡查人姓名" required>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">开始巡检</button>
+                        <a href="/" class="btn btn-secondary">返回</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">💡 使用说明</h5>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li>使用移动设备扫描存储点位的二维码</li>
+                    <li>或从存储点位列表复制二维码内容</li>
+                    <li>粘贴到上方输入框中</li>
+                    <li>填写巡查人姓名后提交</li>
+                    <li>系统将跳转到巡查项填写页面</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

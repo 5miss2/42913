@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}危化品仓库巡查系统{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding-top: 70px; background-color: #f5f5f5; }
+        .card { box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .stat-card { transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .alert-low { background-color: #fff3cd; }
+        .alert-medium { background-color: #ffe599; }
+        .alert-high { background-color: #f8d7da; }
+        .navbar-brand { font-weight: bold; }
+        .sidebar { background-color: #fff; padding: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">🏭 危化品仓库巡查系统</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="/">📊 概览</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/points">📍 存储点位</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/indicators">✅ 检查指标</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/inspections">🔍 巡查记录</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/hazards">⚠️ 隐患管理</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/alerts">🚨 预警管理</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

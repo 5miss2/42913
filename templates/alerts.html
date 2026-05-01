@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}预警管理 - 危化品仓库巡查系统{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+    <h1>🚨 预警管理</h1>
+</div>
+
+<!-- 状态筛选 -->
+<div class="mb-3">
+    <div class="btn-group" role="group">
+        <a href="/alerts" class="btn btn-outline-danger{% if not request.args.get('status') %} active{% endif %}">全部</a>
+        <a href="/alerts?status=未处理" class="btn btn-outline-danger{% if request.args.get('status') == '未处理' %} active{% endif %}">未处理</a>
+        <a href="/alerts?status=处理中" class="btn btn-outline-warning{% if request.args.get('status') == '处理中' %} active{% endif %}">处理中</a>
+        <a href="/alerts?status=已处理" class="btn btn-outline-success{% if request.args.get('status') == '已处理' %} active{% endif %}">已处理</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if alerts %}
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for alert in alerts %}
+            <div class="col">
+                <div class="card h-100 {% if alert.level == '高' %}alert-high{% elif alert.level == '中' %}alert-medium{% else %}alert-low{% endif %}">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <span class="badge bg-{% if alert.level == '高' %}danger{% elif alert.level == '中' %}warning{% else %}info{% endif %}">
+                                {{ alert.level }}级
+                            </span>
+                            {{ alert.alert_type }}
+                        </h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ alert.point_name }}</h6>
+                        <p class="card-text">{{ alert.description }}</p>
+                        <div class="card-text">
+                            <small class="text-muted">
+                                <strong>检测值:</strong> {{ alert.value }} ppm<br>
+                                <strong>阈值:</strong> {{ alert.threshold }} ppm<br>
+                                <strong>时间:</strong> {{ alert.alert_time[:19] }}
+                            </small>
+                        </div>
+                        <div class="mt-2">
+                            <span class="badge bg-{% if alert.status == '已处理' %}success{% elif alert.status == '处理中' %}warning{% else %}danger{% endif %}">
+                                {{ alert.status }}
+                            </span>
+                        </div>
+                        {% if alert.status != '已处理' %}
+                        <button class="btn btn-sm btn-primary mt-2 handle-alert" data-alert-id="{{ alert.id }}">处理预警</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <h3 class="text-muted">暂无预警记录</h3>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.handle-alert').forEach(btn => {
+    btn.addEventListener('click', async function() {
+        const alertId = this.getAttribute('data-alert-id');
+        const handledBy = prompt('请输入处理人姓名:');
+        if (handledBy) {
+            const notes = prompt('请输入处理备注（可选）:') || '';
+
+            const response = await fetch('/api/handle_alert', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    alert_id: parseInt(alertId),
+                    handled_by: handledBy,
+                    notes: notes
+                })
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                alert('预警处理成功！');
+                location.reload();
+            } else {
+                alert('处理失败: ' + result.error);
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

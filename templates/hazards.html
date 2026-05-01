@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}隐患管理 - 危化品仓库巡查系统{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+    <h1>⚠️ 隐患管理</h1>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if hazards %}
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>点位</th>
+                    <th>描述</th>
+                    <th>等级</th>
+                    <th>报告人</th>
+                    <th>状态</th>
+                    <th>时间</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for hazard in hazards %}
+                <tr>
+                    <td>{{ hazard.id }}</td>
+                    <td>{{ hazard.point_name }}</td>
+                    <td><small>{{ hazard.description[:50] }}{% if hazard.description|length > 50 %}...{% endif %}</small></td>
+                    <td>
+                        {% if hazard.level == '重大' %}
+                        <span class="badge bg-danger">{{ hazard.level }}</span>
+                        {% elif hazard.level == '较大' %}
+                        <span class="badge bg-warning">{{ hazard.level }}</span>
+                        {% else %}
+                        <span class="badge bg-info">{{ hazard.level }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ hazard.reporter }}</td>
+                    <td>
+                        {% if hazard.status == '已完成' %}
+                        <span class="badge bg-success">{{ hazard.status }}</span>
+                        {% elif hazard.status == '待复查' %}
+                        <span class="badge bg-warning">{{ hazard.status }}</span>
+                        {% elif hazard.status == '整改中' %}
+                        <span class="badge bg-info">{{ hazard.status }}</span>
+                        {% else %}
+                        <span class="badge bg-secondary">{{ hazard.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td><small>{{ hazard.report_time[:19] }}</small></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="text-center py-5">
+            <h3 class="text-muted">暂无隐患记录</h3>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

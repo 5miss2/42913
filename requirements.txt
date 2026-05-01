@@ -1,0 +1,5 @@
+pony==0.7.16
+python-dateutil==2.8.2
+qrcode==7.4
+Pillow==10.0.0
+flask==2.3.3
