@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}巡查记录 - 危化品仓库巡查系统{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+    <h1>🔍 巡查记录</h1>
+    <a href="/inspections/scan" class="btn btn-primary">📷 扫码巡检</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if inspections %}
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>点位名称</th>
+                    <th>位置</th>
+                    <th>巡查人</th>
+                    <th>巡查时间</th>
+                    <th>状态</th>
+                    <th>巡查项</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for insp in inspections %}
+                <tr>
+                    <td>{{ insp.id }}</td>
+                    <td>{{ insp.point_name }}</td>
+                    <td>{{ insp.point_location }}</td>
+                    <td>{{ insp.inspector }}</td>
+                    <td><small>{{ insp.inspection_time[:19] }}</small></td>
+                    <td>
+                        {% if insp.overall_status == '正常' %}
+                        <span class="badge bg-success">{{ insp.overall_status }}</span>
+                        {% else %}
+                        <span class="badge bg-danger">{{ insp.overall_status }}</span>
+                        {% endif %}
+                    </td>
+                    <td><span class="badge bg-info">{{ insp.items_count }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="text-center py-5">
+            <h3 class="text-muted">暂无巡查记录</h3>
+            <a href="/inspections/scan" class="btn btn-primary mt-3">开始第一次巡检</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

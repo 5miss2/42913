@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}存储点位管理 - 危化品仓库巡查系统{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+    <h1>📍 存储点位管理</h1>
+    <a href="/points/create" class="btn btn-primary">➕ 创建点位</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if points %}
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>编码</th>
+                    <th>名称</th>
+                    <th>位置</th>
+                    <th>二维码</th>
+                    <th>化学品数量</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for point in points %}
+                <tr>
+                    <td>{{ point.id }}</td>
+                    <td><strong>{{ point.code }}</strong></td>
+                    <td>{{ point.name }}</td>
+                    <td>{{ point.location }}</td>
+                    <td><code class="text-small">{{ point.qr_code }}</code></td>
+                    <td><span class="badge bg-info">{{ point.chemicals_count or 0 }}</span></td>
+                    <td><small>{{ point.created_at[:19] }}</small></td>
+                    <td>
+                        <a href="/inspections/scan?qr={{ point.qr_code }}" class="btn btn-sm btn-info">📷 巡检</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="text-center py-5">
+            <h3 class="text-muted">暂无存储点位</h3>
+            <a href="/points/create" class="btn btn-primary mt-3">创建第一个存储点位</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
